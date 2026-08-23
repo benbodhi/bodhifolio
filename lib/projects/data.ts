@@ -142,7 +142,7 @@ export const projects: Project[] = [
     id: 7,
     title: `Watch Grass`,
     type: `project`,
-    description: `My first foray into <strong>p5.js experimentation</strong> is "<a href="https://watchgrass.benbodhi.energy/">Watch Grass</a>", a play on the "touch grass" saying.<br><br>I made a simple website where you can see iterations of the grass growing, manually or automatically, and you can "mow" the grass to start fresh.<br><br>I also experimented with minting this site as a <a href="https://zora.co/collect/zora:0x339d3cf921ef7fa5e9727c6f1f958279486e94be/1?referrer=0xa903C06BF35286f6d1cDAD25396748353979a44C">functional NFT on Zora</a>.`,
+    description: `My first foray into <strong>p5.js experimentation</strong> is "<a href="https://watchgrass.benbodhi.com/">Watch Grass</a>", a play on the "touch grass" saying.<br><br>I made a simple website where you can see iterations of the grass growing, manually or automatically, and you can "mow" the grass to start fresh.<br><br>I also experimented with minting this site as a <a href="https://zora.co/collect/zora:0x339d3cf921ef7fa5e9727c6f1f958279486e94be/1?referrer=0xa903C06BF35286f6d1cDAD25396748353979a44C">functional NFT on Zora</a>.`,
     media: [
       {
         type: `image`,
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     links: [
       {
         label: `Watch Grass`,
-        url: `https://watchgrass.benbodhi.energy/`,
+        url: `https://watchgrass.benbodhi.com/`,
         type: `primary`
       },
       {
