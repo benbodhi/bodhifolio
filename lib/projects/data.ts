@@ -269,5 +269,19 @@ export const projects: Project[] = [
         type: `primary`
       }
     ]
+  },
+  {
+    id: 10,
+    title: `New Family Traditions`,
+    type: `project`,
+    description: `Founder of <a href="https://newfamilytraditions.com">New Family Traditions</a>, building for the future.`,
+    media: [],
+    links: [
+      {
+        label: `newfamilytraditions.com`,
+        url: `https://newfamilytraditions.com`,
+        type: `primary`
+      }
+    ]
   }
 ]
