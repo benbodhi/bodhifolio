@@ -17,7 +17,22 @@ const nns = localFont({
 
 export const metadata: Metadata = {
   title: "Benbodhi",
-  description: "The Life, The Mind, The Man",
+  description: "The Life, The Mind, The Man — explore the branches of the Benbodhi Tree.",
+  metadataBase: new URL("https://benbodhi.com"),
+  openGraph: {
+    title: "Benbodhi",
+    description: "The Life, The Mind, The Man — explore the branches of the Benbodhi Tree.",
+    url: "https://benbodhi.com",
+    siteName: "Benbodhi",
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Benbodhi",
+    description: "The Life, The Mind, The Man — explore the branches of the Benbodhi Tree.",
+    creator: "@benbodhi",
+  },
   icons: {
     icon: [
       { url: "/favicon.svg" },

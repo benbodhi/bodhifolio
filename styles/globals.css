@@ -214,7 +214,7 @@
     font-size: 1rem;
     font-weight: 500;
     border-radius: 1rem;
-    transition: all 0s;
+    transition: transform 150ms ease, border-color 200ms ease, background-image 200ms ease;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
@@ -505,3 +505,39 @@ a *,
 .gradient-hr {
   background: linear-gradient(to right, #ff00ff, #9933ff 42%, #9933ff 60%, #00ffcc);
 }
+
+/* Page entrance animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 600ms ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 500ms ease-out both;
+}
+
+.project-card:nth-child(1) { animation-delay: 0ms; }
+.project-card:nth-child(2) { animation-delay: 60ms; }
+.project-card:nth-child(3) { animation-delay: 120ms; }
+.project-card:nth-child(4) { animation-delay: 180ms; }
+.project-card:nth-child(5) { animation-delay: 240ms; }
+.project-card:nth-child(6) { animation-delay: 300ms; }

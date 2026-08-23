@@ -56,8 +56,7 @@ const MediaItemComponent = ({
             
             // Set aspect ratio based on oEmbed data
             if (data.width && data.height) {
-              console.log(`Video dimensions from oEmbed: ${data.width}x${data.height}`);
-              setAspectRatio(`${data.width}/${data.height}`);
+              setAspectRatio(`${data.width}/${data.height}`)
             }
             
             // Set thumbnail URL
@@ -533,13 +532,13 @@ const ProjectMediaOEmbedCarousel = ({ media, _title, projectId }: ProjectMediaOE
   }
   
   // Function to handle media item click
-  const handleMediaClick = (index: number) => {
-    // Use a unique gallery ID for each lightbox instance
-    const uniqueGalleryId = `oembed-carousel-${projectId}-${Date.now()}`;
-    
-    // Open the lightbox
-    openLightbox(displayMedia, uniqueGalleryId, index);
-  };
+  const handleMediaClick = (displayIndex: number) => {
+    const uniqueGalleryId = `oembed-carousel-${projectId}-${Date.now()}`
+    const clickedItem = displayMedia[displayIndex]
+    const fullIndex = media.findIndex((item) => item.src === clickedItem.src)
+
+    openLightbox(media, uniqueGalleryId, fullIndex >= 0 ? fullIndex : displayIndex)
+  }
   
   // Function to handle play button click
   const handlePlayClick = (index: number) => (e: React.MouseEvent) => {

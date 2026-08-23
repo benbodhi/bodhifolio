@@ -171,7 +171,8 @@ export const projects: Project[] = [
     media: [
       {
         type: `image`,
-        src: `/project-media/benbodhi-bicycle-day-42.png`
+        src: `/project-media/benbodhi-bicycle-day-42.png`,
+        isCover: true
       },
       {
         type: `image`,
@@ -246,7 +247,7 @@ export const projects: Project[] = [
     id: 9,
     title: `BOARDS`,
     type: `project`,
-    description: `I built <a href="https://boards.wtf">boards.wtf</a> as a showcase of so many talented artists I have had the pleasure of working with in the Nouns community and crypto space in general. What better than to showcase art on skateboards so you can ride them or put them on the wall.<br><br> Ride On!`,
+    description: `I built <a href="https://boards.wtf">boards.wtf</a> as a showcase of so many talented artists I have had the pleasure of working with in the Nouns community and crypto space in general. What better than to showcase art on skateboards so you can ride them or put them on the wall.<br><br>Ride On!`,
     media: [
       {
         type: `image`,

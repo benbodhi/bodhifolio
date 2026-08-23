@@ -1,21 +1,12 @@
 import { Noggles } from "@/components/icons/Noggles"
-// Removing unused import
-// import { RollingBomb } from "@/components/icons/RollingBomb"
-import React from "react";
 
-/**
- * Props for the Footer component
- */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-type FooterProps = React.HTMLAttributes<HTMLElement>;
-
-export function Footer({}: FooterProps) {
+export function Footer() {
   return (
-    <footer className="h-[116px] bg-[hsl(var(--background))] mt-24 relative">
-      <div className="container h-16 mx-auto px-4 flex items-center justify-center z-10 relative">
+    <footer className="relative mt-16 bg-[hsl(var(--background))] pb-8 pt-12 md:mt-24">
+      <div className="container mx-auto flex flex-col items-center gap-4 px-4">
         <Noggles />
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Benbodhi</p>
       </div>
-      {/* <RollingBomb /> */}
     </footer>
   )
-} 
+}
