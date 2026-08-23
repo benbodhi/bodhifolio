@@ -3,50 +3,21 @@
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/Button"
-import { useEffect, useState, ButtonHTMLAttributes } from "react"
 
-/**
- * Props for the ThemeToggle component
- */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-type ThemeToggleProps = ButtonHTMLAttributes<HTMLButtonElement>;
-
-export function ThemeToggle({}: ThemeToggleProps) {
-  const { setTheme, theme, resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  // Only render the toggle on the client to avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return (
-      <Button
-        variant="outline"
-        size="icon"
-        className="cursor-pointer w-10 h-10"
-      >
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    )
-  }
-
-  const currentTheme = theme === 'system' ? resolvedTheme : theme
+export function ThemeToggle() {
+  const { setTheme, resolvedTheme } = useTheme()
 
   return (
     <Button
       variant="outline"
       size="icon"
-      onClick={() => setTheme(currentTheme === "light" ? "dark" : "light")}
-      className="cursor-pointer w-10 h-10 relative"
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
+      className="relative h-10 w-10 cursor-pointer"
+      suppressHydrationWarning
+      aria-label="Toggle theme"
     >
-      {currentTheme === 'light' ? (
-        <Sun className="h-[1.2rem] w-[1.2rem] transition-all" />
-      ) : (
-        <Moon className="h-[1.2rem] w-[1.2rem] transition-all" />
-      )}
-      <span className="sr-only">Toggle theme</span>
+      <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
     </Button>
   )
-} 
+}

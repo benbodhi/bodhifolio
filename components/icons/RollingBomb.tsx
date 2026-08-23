@@ -6,8 +6,7 @@ import { HTMLAttributes } from "react";
 /**
  * Props for the RollingBomb component
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-type RollingBombProps = HTMLAttributes<HTMLDivElement>;
+type RollingBombProps = HTMLAttributes<HTMLDivElement>
 
 export function RollingBomb({}: RollingBombProps) {
   const svgRef = useRef(null);

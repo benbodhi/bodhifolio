@@ -4,16 +4,14 @@ import React, { useEffect, useCallback, useState, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Fade from 'embla-carousel-fade';
 import type { MediaItem } from "@/lib/projects/types";
-import { 
+import {
   fetchOEmbedData,
-  getAspectRatio,
   getThumbnailUrl,
   getVideoProvider,
   extractYouTubeID,
   extractVimeoID,
   getModifiedEmbedHtml,
-  OEmbedResponse
-} from "./ProjectMediaOEmbedUtils";
+} from "./ProjectMediaOEmbedUtils"
 import { openLightbox } from "./ProjectMediaOEmbedLightbox";
 import "./project-media-carousel.css"; // Reusing the same CSS
 
@@ -31,17 +29,15 @@ const MediaItemComponent = ({
   item: MediaItem; 
   onPlayClick: (e: React.MouseEvent) => void 
 }) => {
-  const [aspectRatio, setAspectRatio] = useState<string>("16/9"); // Default aspect ratio
-  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
-  const [oembedData, setOembedData] = useState<OEmbedResponse | null>(null);
-  const [embedHtml, setEmbedHtml] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(item.type === 'video'); // Only set loading for videos
+  const [aspectRatio, setAspectRatio] = useState<string>("16/9")
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null)
+  const [embedHtml, setEmbedHtml] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(item.type === 'video')
   const imgRef = useRef<HTMLImageElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
-  const [isLoaded, setIsLoaded] = useState(item.type === 'image'); // Images start as loaded
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
+  const [thumbnailLoaded, setThumbnailLoaded] = useState(false)
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
 
   // Fetch oEmbed data when component mounts - ONLY for videos
   useEffect(() => {
@@ -50,11 +46,8 @@ const MediaItemComponent = ({
         setIsLoading(true);
         try {
           // Fetch oEmbed data
-          const data = await fetchOEmbedData(item);
+          const data = await fetchOEmbedData(item)
           if (data) {
-            setOembedData(data);
-            
-            // Set aspect ratio based on oEmbed data
             if (data.width && data.height) {
               setAspectRatio(`${data.width}/${data.height}`)
             }
@@ -76,8 +69,7 @@ const MediaItemComponent = ({
         } catch (error) {
           console.error('Error fetching oEmbed data:', error);
         } finally {
-          setIsLoading(false);
-          setIsLoaded(true);
+          setIsLoading(false)
         }
       }
     };
@@ -92,17 +84,12 @@ const MediaItemComponent = ({
     if (imgRef.current && imgRef.current.complete) {
       const { naturalWidth, naturalHeight } = imgRef.current;
       if (naturalWidth && naturalHeight) {
-        console.log(`Image dimensions: ${naturalWidth}x${naturalHeight}`);
-        
-        // Only update aspect ratio for images, not video thumbnails
         if (item.type === 'image') {
-          setAspectRatio(`${naturalWidth}/${naturalHeight}`);
+          setAspectRatio(`${naturalWidth}/${naturalHeight}`)
         }
-        
-        setIsLoaded(true);
-        
+
         if (item.type === 'video') {
-          setThumbnailLoaded(true);
+          setThumbnailLoaded(true)
         }
       }
     }
@@ -218,13 +205,7 @@ const MediaItemComponent = ({
           )}
           
           {/* Clickable area for lightbox (the entire overlay) */}
-          <div 
-            className="video-play-overlay"
-            onClick={(e) => {
-              // By default, clicking anywhere opens the lightbox
-              // The play button will stop propagation to prevent this
-            }}
-          >
+          <div className="video-play-overlay">
             {/* Play button - only this triggers inline playback */}
             <div 
               className="video-play-button"
@@ -533,7 +514,7 @@ const ProjectMediaOEmbedCarousel = ({ media, _title, projectId }: ProjectMediaOE
   
   // Function to handle media item click
   const handleMediaClick = (displayIndex: number) => {
-    const uniqueGalleryId = `oembed-carousel-${projectId}-${Date.now()}`
+    const uniqueGalleryId = `oembed-carousel-${projectId}-${displayIndex}`
     const clickedItem = displayMedia[displayIndex]
     const fullIndex = media.findIndex((item) => item.src === clickedItem.src)
 

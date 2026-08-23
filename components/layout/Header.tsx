@@ -6,8 +6,7 @@ import { HTMLAttributes } from "react"
 /**
  * Props for the Header component
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-type HeaderProps = HTMLAttributes<HTMLElement>;
+type HeaderProps = HTMLAttributes<HTMLElement>
 
 export function Header({}: HeaderProps) {
   return (

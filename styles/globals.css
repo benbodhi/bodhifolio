@@ -39,12 +39,6 @@
   inherits: false;
 }
 
-@property --gradient-direction {
-  syntax: '<angle> | to <position>';
-  initial-value: to right bottom;
-  inherits: false;
-}
-
 /*============================================================================
   BASE STYLES
 ============================================================================*/
